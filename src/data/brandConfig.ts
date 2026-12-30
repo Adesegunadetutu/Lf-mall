@@ -1,0 +1,213 @@
+import type { BrandConfig, BrandId } from '../types/mall';
+
+
+export const BRANDS: Record<BrandId, BrandConfig> = {
+  fitwears: {
+    id: 'fitwears',
+    name: 'LF Fitwears',
+    shortTitle: 'LF FITWEARS',
+    circleCode: 'GYM',
+    tagline: 'Bold Gym & Activewear',
+    collectionTag: '4-Way Stretch Collection',
+    description:
+      'High-compression leggings, breathable sports bras, and sleek athleisure built for movement.',
+    badge: '4 Items',
+    emoji: '🏋️',
+    dotColor: 'bg-sky-400',
+    heroCardBg: 'bg-gradient-to-b from-sky-400 to-blue-600',
+    sectionCardHeader: 'bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600',
+    pillBg: 'bg-sky-500/15',
+    pillText: 'text-sky-400',
+    btnBg: 'bg-sky-500 hover:bg-sky-600',
+    fallbackProducts: [
+      {
+        id: 'fw-1',
+        brand: 'fitwears',
+        name: 'Seamless Sculpt 2-Piece Set',
+        description: 'High-waist leggings + supportive crop top in berry lilac.',
+        price: 28500,
+        option_label: 'Size',
+        options: ['S', 'M', 'L', 'XL'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🧘🏽‍♀️',
+      },
+      {
+        id: 'fw-2',
+        brand: 'fitwears',
+        name: 'AirFlex Zip Gym Jacket',
+        description: 'Lightweight contour zip-up with thumbholes.',
+        price: 22000,
+        option_label: 'Size',
+        options: ['S', 'M', 'L', 'XL'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🧥',
+      },
+      {
+        id: 'fw-3',
+        brand: 'fitwears',
+        name: 'PowerStride Running Shorts',
+        description: 'Sweat-wicking double-layer shorts with phone pocket.',
+        price: 15000,
+        option_label: 'Size',
+        options: ['S', 'M', 'L'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🩳',
+      },
+      {
+        id: 'fw-4',
+        brand: 'fitwears',
+        name: 'CoreFlow Ribbed Bodysuit',
+        description: 'Sculpting one-piece studio romper with open back.',
+        price: 24000,
+        option_label: 'Size',
+        options: ['S', 'M', 'L'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🤸🏽‍♀️',
+      },
+    ],
+  },
+  cakes: {
+    id: 'cakes',
+    name: 'Leemah Cakes n Wow',
+    shortTitle: 'LEEMAH CAKES',
+    circleCode: 'WOW',
+    tagline: 'Celebration Cakes & Treats',
+    collectionTag: 'Custom & Ready-to-Go Cakes',
+    description:
+      'Decadent celebration cakes, bento boxes, creamy parfaits, and freshly baked pastries made daily.',
+    badge: '4 Items',
+    emoji: '🎂',
+    dotColor: 'bg-pink-500',
+    heroCardBg: 'bg-gradient-to-b from-pink-400 via-pink-500 to-rose-600',
+    sectionCardHeader: 'bg-gradient-to-br from-pink-400 via-rose-500 to-fuchsia-600',
+    pillBg: 'bg-pink-500/15',
+    pillText: 'text-pink-400',
+    btnBg: 'bg-pink-600 hover:bg-pink-700',
+    featured: true,
+    fallbackProducts: [
+      {
+        id: 'ck-1',
+        brand: 'cakes',
+        name: '8-Inch Red Velvet & Cream Cheese',
+        description: 'Two layers of moist velvet sponge with velvety frosting.',
+        price: 32000,
+        option_label: 'Inscription',
+        options: ['Happy Birthday', 'Congratulations', 'No Inscription'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🎂',
+      },
+      {
+        id: 'ck-2',
+        brand: 'cakes',
+        name: 'Cute Bento Celebration Cake',
+        description: 'Mini lunchbox cake perfect for gifting and surprises.',
+        price: 11500,
+        option_label: 'Flavor',
+        options: ['Vanilla Berry', 'Rich Chocolate', 'Red Velvet'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🧁',
+      },
+      {
+        id: 'ck-3',
+        brand: 'cakes',
+        name: 'Loaded Berry Cake Parfait Cup',
+        description: 'Layered cake crumbs, whipped cream, and fruit glaze.',
+        price: 5500,
+        option_label: 'Topping',
+        options: ['Oreo Crunch', 'Caramel Drizzle', 'Strawberry'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🍨',
+      },
+      {
+        id: 'ck-4',
+        brand: 'cakes',
+        name: 'Chocolate Ganache Drip Cake',
+        description: 'Rich dark chocolate sponge coated in silky fudge drip.',
+        price: 35000,
+        option_label: 'Size',
+        options: ['6-Inch', '8-Inch', '10-Inch'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🍫',
+      },
+    ],
+  },
+  cafe: {
+    id: 'cafe',
+    name: 'LF Cafe',
+    shortTitle: 'LF CAFE',
+    circleCode: 'BREW',
+    tagline: 'Specialty Coffee & Mall Bites',
+    collectionTag: 'Freshly Brewed & Baked',
+    description:
+      'Artisanal iced lattes, smoothies, club sandwiches, and warm butter croissants.',
+    badge: '4 Items',
+    emoji: '☕',
+    dotColor: 'bg-amber-400',
+    heroCardBg: 'bg-gradient-to-b from-amber-400 to-orange-600',
+    sectionCardHeader: 'bg-gradient-to-br from-amber-400 via-orange-500 to-red-500',
+    pillBg: 'bg-amber-500/15',
+    pillText: 'text-amber-400',
+    btnBg: 'bg-amber-600 hover:bg-amber-700',
+    fallbackProducts: [
+      {
+        id: 'cf-1',
+        brand: 'cafe',
+        name: 'Iced Caramel Macchiato',
+        description: 'Double shot espresso poured over chilled milk and caramel.',
+        price: 4500,
+        option_label: 'Milk',
+        options: ['Full Cream', 'Oat Milk', 'Almond Milk'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🧋',
+      },
+      {
+        id: 'cf-2',
+        brand: 'cafe',
+        name: 'LF Mall Club Sandwich & Fries',
+        description: 'Triple-decker grilled chicken, egg, cheese & crispy fries.',
+        price: 7800,
+        option_label: 'Spice',
+        options: ['Mild', 'Spicy Pepper Sauce'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🥪',
+      },
+      {
+        id: 'cf-3',
+        brand: 'cafe',
+        name: 'Warm Butter Croissant & Latte Combo',
+        description: 'Flaky golden French pastry paired with a hot brew.',
+        price: 6200,
+        option_label: 'Drink',
+        options: ['Cappuccino', 'Americano', 'Hot Chocolate'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '🥐',
+      },
+      {
+        id: 'cf-4',
+        brand: 'cafe',
+        name: 'Signature Velvet Cappuccino',
+        description: 'Rich roasted beans topped with silky micro-foam art.',
+        price: 3800,
+        option_label: 'Size',
+        options: ['Regular', 'Large'],
+        image_url:
+          'https://unsplash.com',
+        emoji: '☕',
+      },
+    ],
+  },
+};
+
+export const formatNaira = (amount: number): string =>
+  '₦' + Number(amount).toLocaleString('en-NG');
