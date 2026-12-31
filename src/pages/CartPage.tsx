@@ -62,10 +62,14 @@ export default function CartPage() {
     ].filter(Boolean);
 
     const whatsappNumber =
-      (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '2348000000000';
-    const url = `https://whatsapp.com{whatsappNumber}&text=${encodeURIComponent(
-      lines.join('\n')
-    )}`;
+  (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '2348000000000';
+const url =
+  'https://whatsapp.com' +
+  whatsappNumber +
+  '&text=' +
+  encodeURIComponent(lines.join('\n'));
+
+
 
     setSubmitting(false);
     clearCart();
