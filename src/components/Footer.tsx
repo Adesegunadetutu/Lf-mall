@@ -8,13 +8,13 @@ export default function Footer() {
   return (
     <footer className="bg-[#181b24] text-slate-300">
       {/* Top Rainbow Gradient Bar */}
-      <div className="h-1 w-full bg-gradient-to-r from-violet-500 via-pink-500 to-amber-400" />
+      <div className="h-1 w-full bg-linear-to-r from-violet-500 via-pink-500 to-amber-400" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
         {/* Column 1: Brand Bio */}
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-orange-400 flex items-center justify-center text-white shadow">
+            <div className="w-9 h-9 rounded-xl bg-linear-to-br from-pink-500 to-orange-400 flex items-center justify-center text-white shadow">
               <Store className="w-4 h-4" />
             </div>
             <span className="font-extrabold text-lg text-white">
@@ -112,8 +112,7 @@ export default function Footer() {
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
               <span>
-                Ibara Housing Estate & Oke-Ilewo, Abeokuta • Delivery across
-                Lagos
+                Isolu Cele Junction, Along funaab Road Abeokuta • Delivery Nationwide
               </span>
             </li>
             <li className="flex items-center gap-2.5">

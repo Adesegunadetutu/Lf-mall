@@ -1,5 +1,9 @@
 import type { BrandConfig, BrandId } from '../types/mall';
 
+import heroSurprise from '../assets/hero-surprise.jpg';
+import heroCake from '../assets/hero-cake.jpg';
+import heroGift from '../assets/hero-gift.jpg';
+import heroCafe from '../assets/hero-cafe.jpg';
 
 export const BRANDS: Record<BrandId, BrandConfig> = {
   fitwears: {
@@ -28,8 +32,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 28500,
         option_label: 'Size',
         options: ['S', 'M', 'L', 'XL'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroGift,
         emoji: '🧘🏽‍♀️',
       },
       {
@@ -40,8 +43,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 22000,
         option_label: 'Size',
         options: ['S', 'M', 'L', 'XL'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroGift,
         emoji: '🧥',
       },
       {
@@ -52,8 +54,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 15000,
         option_label: 'Size',
         options: ['S', 'M', 'L'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroGift,
         emoji: '🩳',
       },
       {
@@ -64,8 +65,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 24000,
         option_label: 'Size',
         options: ['S', 'M', 'L'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroGift,
         emoji: '🤸🏽‍♀️',
       },
     ],
@@ -75,10 +75,10 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
     name: 'Leemah Cakes n Wow',
     shortTitle: 'LEEMAH CAKES',
     circleCode: 'WOW',
-    tagline: 'Celebration Cakes & Treats',
-    collectionTag: 'Custom & Ready-to-Go Cakes',
+    tagline: 'Celebration Cakes, Treats & Gifts',
+    collectionTag: 'Custom Cakes & Gift Bouquets',
     description:
-      'Decadent celebration cakes, bento boxes, creamy parfaits, and freshly baked pastries made daily.',
+      'Decadent celebration cakes, bento boxes, creamy parfaits, money bouquets, and plush teddy gifts.',
     badge: '4 Items',
     emoji: '🎂',
     dotColor: 'bg-pink-500',
@@ -92,50 +92,46 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
       {
         id: 'ck-1',
         brand: 'cakes',
-        name: '8-Inch Red Velvet & Cream Cheese',
-        description: 'Two layers of moist velvet sponge with velvety frosting.',
+        name: '8-Inch Pink & Gold Berry Celebration Cake',
+        description: 'Two layers of moist velvet sponge topped with macarons & strawberries.',
         price: 32000,
         option_label: 'Inscription',
         options: ['Happy Birthday', 'Congratulations', 'No Inscription'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroCake,
         emoji: '🎂',
       },
       {
         id: 'ck-2',
+        brand: 'cakes',
+        name: 'Naira Money Bouquet & Plush Teddy Bundle',
+        description: 'Fresh roses, folded Naira notes, and ribbon teddy bear gift set.',
+        price: 45000,
+        option_label: 'Bundle',
+        options: ['Roses + Teddy', 'Full Money Bouquet + Teddy'],
+        image_url: heroSurprise,
+        emoji: '💐',
+      },
+      {
+        id: 'ck-3',
         brand: 'cakes',
         name: 'Cute Bento Celebration Cake',
         description: 'Mini lunchbox cake perfect for gifting and surprises.',
         price: 11500,
         option_label: 'Flavor',
         options: ['Vanilla Berry', 'Rich Chocolate', 'Red Velvet'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroCake,
         emoji: '🧁',
-      },
-      {
-        id: 'ck-3',
-        brand: 'cakes',
-        name: 'Loaded Berry Cake Parfait Cup',
-        description: 'Layered cake crumbs, whipped cream, and fruit glaze.',
-        price: 5500,
-        option_label: 'Topping',
-        options: ['Oreo Crunch', 'Caramel Drizzle', 'Strawberry'],
-        image_url:
-          'https://unsplash.com',
-        emoji: '🍨',
       },
       {
         id: 'ck-4',
         brand: 'cakes',
-        name: 'Chocolate Ganache Drip Cake',
-        description: 'Rich dark chocolate sponge coated in silky fudge drip.',
-        price: 35000,
-        option_label: 'Size',
-        options: ['6-Inch', '8-Inch', '10-Inch'],
-        image_url:
-          'https://unsplash.com',
-        emoji: '🍫',
+        name: 'Luxury Rose & Teddy Surprise Box',
+        description: 'Velvet gift box paired with fresh blooms and a soft teddy bear.',
+        price: 25000,
+        option_label: 'Color',
+        options: ['Blush Pink', 'Classic Red', 'Cream'],
+        image_url: heroSurprise,
+        emoji: '🧸',
       },
     ],
   },
@@ -165,33 +161,30 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 4500,
         option_label: 'Milk',
         options: ['Full Cream', 'Oat Milk', 'Almond Milk'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroCafe,
         emoji: '🧋',
       },
       {
         id: 'cf-2',
+        brand: 'cafe',
+        name: 'Warm Butter Croissant & Latte Combo',
+        description: 'Flaky golden French pastry paired with an iced or hot brew.',
+        price: 6200,
+        option_label: 'Drink',
+        options: ['Iced Caramel Latte', 'Cappuccino', 'Hot Chocolate'],
+        image_url: heroCafe,
+        emoji: '🥐',
+      },
+      {
+        id: 'cf-3',
         brand: 'cafe',
         name: 'LF Mall Club Sandwich & Fries',
         description: 'Triple-decker grilled chicken, egg, cheese & crispy fries.',
         price: 7800,
         option_label: 'Spice',
         options: ['Mild', 'Spicy Pepper Sauce'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroCafe,
         emoji: '🥪',
-      },
-      {
-        id: 'cf-3',
-        brand: 'cafe',
-        name: 'Warm Butter Croissant & Latte Combo',
-        description: 'Flaky golden French pastry paired with a hot brew.',
-        price: 6200,
-        option_label: 'Drink',
-        options: ['Cappuccino', 'Americano', 'Hot Chocolate'],
-        image_url:
-          'https://unsplash.com',
-        emoji: '🥐',
       },
       {
         id: 'cf-4',
@@ -201,8 +194,7 @@ export const BRANDS: Record<BrandId, BrandConfig> = {
         price: 3800,
         option_label: 'Size',
         options: ['Regular', 'Large'],
-        image_url:
-          'https://unsplash.com',
+        image_url: heroCafe,
         emoji: '☕',
       },
     ],

@@ -62,14 +62,10 @@ export default function CartPage() {
     ].filter(Boolean);
 
     const whatsappNumber =
-  (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '2348000000000';
-const url =
-  'https://wa.me' +
-  whatsappNumber +
-  '?text=' +
-  encodeURIComponent(lines.join('\n'));
-
-
+      (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '2348000000000';
+    const url = `https://whatsapp.com{whatsappNumber}&text=${encodeURIComponent(
+      lines.join('\n')
+    )}`;
 
     setSubmitting(false);
     clearCart();
@@ -77,24 +73,24 @@ const url =
   };
 
   return (
-    <section className="bg-[#0e1118] text-white min-h-screen py-10 px-4 sm:px-6">
+    <section className="bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white min-h-screen py-10 px-4 sm:px-6 transition-colors duration-300">
       <div className="max-w-5xl mx-auto">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-400 hover:underline mb-2"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 dark:text-pink-400 hover:underline mb-2"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Continue Shopping at LF Lifestyle Mall</span>
         </Link>
         <h1 className="text-3xl font-extrabold mb-8">
-          Unified Cart & Checkout 🛍️
+          Cart & Checkout 🛍️
         </h1>
 
         {cart.length === 0 ? (
-          <div className="bg-[#161924] rounded-3xl border border-white/10 p-12 text-center space-y-4">
+          <div className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-12 text-center space-y-4 shadow-sm">
             <div className="text-6xl">🛒</div>
             <h2 className="text-xl font-extrabold">Your mall bag is empty</h2>
-            <p className="text-sm text-slate-400 max-w-md mx-auto">
+            <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               Add items from LF Fitwears, Leemah Cakes n Wow, or LF Cafe into
               one combined order.
             </p>
@@ -126,28 +122,31 @@ const url =
               {cart.map((item, idx) => (
                 <div
                   key={`${item.id}-${item.option}`}
-                  className="bg-[#161924] rounded-2xl border border-white/10 p-4 flex items-center justify-between gap-4"
+                  className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-2xl p-4 flex items-center justify-between gap-4 shadow-sm"
                 >
                   <div className="flex items-center gap-4">
-                    {item.image_url ? (
+                    {item.image_url && !item.image_url.includes('unsplash.com') ? (
                       <img
                         src={item.image_url}
                         alt={item.name}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
                         className="w-16 h-16 rounded-2xl object-cover shrink-0"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-white/10 flex items-center justify-center text-3xl shrink-0">
+                      <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-3xl shrink-0">
                         {item.emoji}
                       </div>
                     )}
                     <div>
-                      <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400">
+                      <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 dark:bg-pink-500/20 dark:text-pink-400">
                         {item.brandName}
                       </span>
-                      <h3 className="font-extrabold text-sm text-white mt-1">
+                      <h3 className="font-extrabold text-sm mt-1">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {item.optionLabel}: <strong>{item.option}</strong> •{' '}
                         {formatNaira(item.price)}
                       </p>
@@ -157,7 +156,7 @@ const url =
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => updateQty(idx, -1)}
-                      className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 font-extrabold"
+                      className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 font-extrabold"
                     >
                       -
                     </button>
@@ -166,7 +165,7 @@ const url =
                     </span>
                     <button
                       onClick={() => updateQty(idx, 1)}
-                      className="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 font-extrabold"
+                      className="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/20 font-extrabold"
                     >
                       +
                     </button>
@@ -178,15 +177,15 @@ const url =
             {/* Checkout Summary */}
             <form
               onSubmit={handleWhatsAppCheckout}
-              className="bg-[#161924] rounded-3xl border border-white/10 p-6 space-y-4 h-fit"
+              className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-6 space-y-4 h-fit shadow-sm"
             >
-              <h2 className="font-extrabold text-lg border-b border-white/10 pb-3">
+              <h2 className="font-extrabold text-lg border-b border-slate-100 dark:border-white/10 pb-3">
                 Order Summary
               </h2>
 
               <div className="space-y-3 text-sm">
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                     Your Name *
                   </label>
                   <input
@@ -195,12 +194,12 @@ const url =
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="e.g. Zainab Adeyemi"
-                    className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                     Phone Number *
                   </label>
                   <input
@@ -209,12 +208,12 @@ const url =
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="080..."
-                    className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                     Pickup or Delivery
                   </label>
                   <select
@@ -222,7 +221,7 @@ const url =
                     onChange={(e) =>
                       setFulfillment(e.target.value as 'pickup' | 'delivery')
                     }
-                    className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-xs font-semibold text-white"
+                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-xs font-semibold"
                   >
                     <option value="pickup">🏬 In-Mall Pickup (Abeokuta)</option>
                     <option value="delivery">
@@ -233,7 +232,7 @@ const url =
 
                 {fulfillment === 'delivery' && (
                   <div>
-                    <label className="block text-xs font-bold text-slate-400 mb-1">
+                    <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                       Delivery Address *
                     </label>
                     <input
@@ -242,13 +241,13 @@ const url =
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
                       placeholder="Street / Estate / City"
-                      className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-xs text-white"
+                      className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-xs"
                     />
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-400 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                     Special Note (Optional)
                   </label>
                   <input
@@ -256,14 +255,16 @@ const url =
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Cake inscription, pickup time..."
-                    className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-xs text-white"
+                    className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-xs"
                   />
                 </div>
               </div>
 
-              <div className="border-t border-white/10 pt-3 flex items-center justify-between">
-                <span className="text-sm font-bold text-slate-400">Total</span>
-                <span className="text-xl font-extrabold text-white">
+              <div className="border-t border-slate-100 dark:border-white/10 pt-3 flex items-center justify-between">
+                <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
+                  Total
+                </span>
+                <span className="text-xl font-extrabold">
                   {formatNaira(subtotal)}
                 </span>
               </div>
@@ -281,7 +282,7 @@ const url =
               <button
                 type="button"
                 disabled
-                className="w-full bg-sky-500/10 border border-sky-500/30 text-sky-300 font-bold py-3 rounded-2xl text-xs cursor-not-allowed"
+                className="w-full bg-sky-50 border border-sky-200 text-sky-700 dark:bg-sky-500/10 dark:border-sky-500/30 dark:text-sky-300 font-bold py-3 rounded-2xl text-xs cursor-not-allowed"
               >
                 💳 Paystack Instant Checkout (Coming Soon)
               </button>

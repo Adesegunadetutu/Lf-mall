@@ -46,9 +46,9 @@ export default function StorePage() {
   }, [brand]);
 
   return (
-    <div className="bg-[#0e1118] text-white min-h-screen pb-16">
+    <div className="bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white min-h-screen pb-16 transition-colors duration-300">
       {/* Store Banner */}
-      <section className={`${brand.sectionCardHeader} py-12 px-4 sm:px-6`}>
+      <section className={`${brand.sectionCardHeader} text-white py-12 px-4 sm:px-6`}>
         <div className="max-w-6xl mx-auto">
           <Link
             to="/"
@@ -86,7 +86,7 @@ export default function StorePage() {
       {/* Product Grid */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-10">
         {loading ? (
-          <p className="text-center text-slate-400 py-12 font-semibold">
+          <p className="text-center text-slate-500 dark:text-slate-400 py-12 font-semibold">
             Loading {brand.name} catalog...
           </p>
         ) : (
@@ -98,10 +98,10 @@ export default function StorePage() {
               return (
                 <div
                   key={product.id}
-                  className="bg-[#161924] rounded-3xl border border-white/10 hover:border-white/25 shadow-lg transition flex flex-col justify-between overflow-hidden"
+                  className="bg-white border border-slate-200/90 hover:border-slate-300 dark:bg-[#161924] dark:border-white/10 dark:hover:border-white/25 rounded-3xl shadow-md hover:shadow-xl transition flex flex-col justify-between overflow-hidden"
                 >
                   <div>
-                    <div className="relative h-48 bg-[#1e2230] overflow-hidden">
+                    <div className="relative h-48 bg-slate-100 dark:bg-[#1e2230] overflow-hidden">
                       {product.image_url ? (
                         <img
                           src={product.image_url}
@@ -124,10 +124,10 @@ export default function StorePage() {
                       >
                         {brand.name}
                       </span>
-                      <h3 className="font-extrabold text-base text-white mt-1">
+                      <h3 className="font-extrabold text-base mt-1">
                         {product.name}
                       </h3>
-                      <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
                         {product.description}
                       </p>
                     </div>
@@ -135,7 +135,7 @@ export default function StorePage() {
 
                   <div className="px-5 pb-5 space-y-3">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
                         Select {product.option_label || 'Option'}:
                       </label>
                       <select
@@ -146,7 +146,7 @@ export default function StorePage() {
                             [product.id]: e.target.value,
                           }))
                         }
-                        className="w-full text-xs font-semibold bg-[#0e1118] text-white border border-white/15 rounded-xl px-3 py-2"
+                        className="w-full text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:text-white dark:border-white/15 rounded-xl px-3 py-2"
                       >
                         {opts.map((opt) => (
                           <option key={opt} value={opt}>
@@ -157,7 +157,7 @@ export default function StorePage() {
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="font-extrabold text-base text-white">
+                      <span className="font-extrabold text-base">
                         {formatNaira(product.price)}
                       </span>
                       <button
@@ -175,8 +175,8 @@ export default function StorePage() {
         )}
 
         {/* Switch Between Mall Storefronts */}
-        <div className="mt-14 pt-8 border-t border-white/10">
-          <h4 className="font-extrabold text-sm text-slate-300 mb-4">
+        <div className="mt-14 pt-8 border-t border-slate-200 dark:border-white/10">
+          <h4 className="font-extrabold text-sm text-slate-700 dark:text-slate-300 mb-4">
             Switch to Another Mall Storefront:
           </h4>
           <div className="flex flex-wrap gap-3">
@@ -186,7 +186,7 @@ export default function StorePage() {
                 <Link
                   key={other.id}
                   to={`/store/${other.id}`}
-                  className="flex items-center gap-2 bg-[#161924] border border-white/15 hover:border-white/30 px-4 py-2.5 rounded-2xl text-xs font-extrabold text-white transition"
+                  className="flex items-center gap-2 bg-white border border-slate-200 hover:border-slate-300 text-slate-900 dark:bg-[#161924] dark:border-white/15 dark:hover:border-white/30 dark:text-white px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-sm transition"
                 >
                   <span>{other.emoji}</span>
                   <span>Visit {other.name} →</span>

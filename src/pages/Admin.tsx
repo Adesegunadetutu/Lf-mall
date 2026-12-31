@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
-import type { BrandId, MallOrder, Product } from '../types/mall';
 import { BRANDS, formatNaira } from '../data/brandConfig';
+import type { BrandId, MallOrder, Product } from '../types/mall';
 
 export default function Admin() {
   const [session, setSession] = useState<Session | null>(null);
@@ -174,10 +174,10 @@ export default function Admin() {
 
   if (!supabase) {
     return (
-      <div className="min-h-screen bg-[#0e1118] text-white flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-[#161924] border border-white/10 rounded-3xl p-8 text-center space-y-2">
+      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white flex items-center justify-center px-4 transition-colors duration-300">
+        <div className="max-w-md w-full bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-8 text-center space-y-2 shadow-lg">
           <h2 className="text-xl font-extrabold">Supabase Not Configured</h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-600 dark:text-slate-400">
             Add <code>VITE_SUPABASE_URL</code> and{' '}
             <code>VITE_SUPABASE_ANON_KEY</code> to your <code>.env</code> file
             to activate the Staff Admin Portal.
@@ -189,26 +189,26 @@ export default function Admin() {
 
   if (!session) {
     return (
-      <div className="min-h-screen bg-[#0e1118] text-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white flex items-center justify-center px-4 transition-colors duration-300">
         <form
           onSubmit={handleLogin}
-          className="max-w-md w-full bg-[#161924] border border-white/10 rounded-3xl p-8 space-y-5 shadow-2xl"
+          className="max-w-md w-full bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-8 space-y-5 shadow-2xl"
         >
           <div className="text-center space-y-1">
             <h1 className="text-2xl font-extrabold">LF Mall Staff Portal</h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Sign in to manage products and incoming mall orders
             </p>
           </div>
 
           {authError && (
-            <div className="bg-rose-500/20 border border-rose-500/40 text-rose-300 text-xs font-bold p-3 rounded-xl">
+            <div className="bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/20 dark:border-rose-500/40 dark:text-rose-300 text-xs font-bold p-3 rounded-xl">
               {authError}
             </div>
           )}
 
           <div>
-            <label className="block text-xs font-bold text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
               Staff Email
             </label>
             <input
@@ -217,12 +217,12 @@ export default function Admin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@lflifestylemall.com"
-              className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
+              className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
               Password
             </label>
             <input
@@ -231,14 +231,14 @@ export default function Admin() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white"
+              className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3.5 py-2.5 text-sm"
             />
           </div>
 
           <button
             type="submit"
             disabled={authLoading}
-            className="w-full bg-gradient-to-r from-pink-600 to-violet-600 hover:opacity-95 text-white font-extrabold py-3 rounded-2xl text-sm transition"
+            className="w-full bg-linear-to-r from-pink-600 to-violet-600 hover:opacity-95 text-white font-extrabold py-3 rounded-2xl text-sm transition"
           >
             {authLoading ? 'Signing In...' : 'Sign In to Dashboard'}
           </button>
@@ -248,28 +248,28 @@ export default function Admin() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0e1118] text-white py-10 px-4 sm:px-6">
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white py-10 px-4 sm:px-6 transition-colors duration-300">
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Top Dashboard Bar */}
-        <div className="bg-[#161924] border border-white/10 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
           <div>
             <h1 className="text-2xl font-extrabold">
               LF Mall Management Dashboard
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Signed in as <strong>{session.user.email}</strong>
             </p>
           </div>
           <div className="flex items-center gap-3">
             <button
               onClick={fetchDashboardData}
-              className="bg-white/10 hover:bg-white/15 text-white text-xs font-bold px-4 py-2 rounded-xl transition"
+              className="bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-white/10 dark:hover:bg-white/15 dark:text-white text-xs font-bold px-4 py-2 rounded-xl transition"
             >
               ↻ Refresh
             </button>
             <button
               onClick={() => supabase?.auth.signOut()}
-              className="bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-extrabold px-4 py-2 rounded-xl transition"
+              className="bg-rose-100 hover:bg-rose-200 text-rose-700 dark:bg-rose-500/20 dark:hover:bg-rose-500/30 dark:text-rose-300 text-xs font-extrabold px-4 py-2 rounded-xl transition"
             >
               Log Out
             </button>
@@ -282,8 +282,8 @@ export default function Admin() {
             onClick={() => setActiveTab('orders')}
             className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
               activeTab === 'orders'
-                ? 'bg-violet-600 text-white'
-                : 'bg-[#161924] text-slate-300 border border-white/10'
+                ? 'bg-violet-600 text-white shadow'
+                : 'bg-white text-slate-700 border border-slate-200 dark:bg-[#161924] dark:text-slate-300 dark:border-white/10'
             }`}
           >
             📦 Incoming Orders ({orders.length})
@@ -292,8 +292,8 @@ export default function Admin() {
             onClick={() => setActiveTab('add')}
             className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
               activeTab === 'add'
-                ? 'bg-pink-600 text-white'
-                : 'bg-[#161924] text-slate-300 border border-white/10'
+                ? 'bg-pink-600 text-white shadow'
+                : 'bg-white text-slate-700 border border-slate-200 dark:bg-[#161924] dark:text-slate-300 dark:border-white/10'
             }`}
           >
             ➕ Add New Product
@@ -302,8 +302,8 @@ export default function Admin() {
             onClick={() => setActiveTab('manage')}
             className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition ${
               activeTab === 'manage'
-                ? 'bg-sky-600 text-white'
-                : 'bg-[#161924] text-slate-300 border border-white/10'
+                ? 'bg-sky-600 text-white shadow'
+                : 'bg-white text-slate-700 border border-slate-200 dark:bg-[#161924] dark:text-slate-300 dark:border-white/10'
             }`}
           >
             🏷️ Manage Store Items ({products.length})
@@ -311,7 +311,7 @@ export default function Admin() {
         </div>
 
         {loadingData && (
-          <p className="text-xs text-slate-400 font-semibold">
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
             Syncing with Supabase...
           </p>
         )}
@@ -320,7 +320,7 @@ export default function Admin() {
         {activeTab === 'orders' && (
           <div className="space-y-4">
             {orders.length === 0 ? (
-              <div className="bg-[#161924] border border-white/10 rounded-3xl p-10 text-center text-sm text-slate-400">
+              <div className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-10 text-center text-sm text-slate-500 dark:text-slate-400 shadow-sm">
                 No orders logged yet. Orders appear here automatically whenever
                 a customer submits their cart to WhatsApp.
               </div>
@@ -328,7 +328,7 @@ export default function Admin() {
               orders.map((order) => (
                 <div
                   key={order.id}
-                  className="bg-[#161924] border border-white/10 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
                 >
                   <div className="space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
@@ -339,15 +339,15 @@ export default function Admin() {
                         {order.customer_name}
                       </span>
                       {order.customer_phone && (
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           ({order.customer_phone})
                         </span>
                       )}
                       <span
                         className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${
                           order.payment_status === 'completed'
-                            ? 'bg-emerald-500/20 text-emerald-300'
-                            : 'bg-amber-500/20 text-amber-300'
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                            : 'bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300'
                         }`}
                       >
                         {order.payment_status === 'completed'
@@ -356,7 +356,7 @@ export default function Admin() {
                       </span>
                     </div>
 
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-600 dark:text-slate-400">
                       <strong>Fulfillment:</strong> {order.delivery_address}{' '}
                       {order.note ? `• Note: "${order.note}"` : ''}
                     </p>
@@ -365,7 +365,7 @@ export default function Admin() {
                       {(order.items || []).map((item, idx) => (
                         <span
                           key={idx}
-                          className="text-xs bg-white/10 text-slate-200 px-2.5 py-1 rounded-lg"
+                          className="text-xs bg-slate-100 text-slate-800 dark:bg-white/10 dark:text-slate-200 px-2.5 py-1 rounded-lg"
                         >
                           <strong>[{item.brandName}]</strong> {item.name} (
                           {item.option}) ×{item.qty}
@@ -374,7 +374,7 @@ export default function Admin() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between md:flex-col md:items-end gap-3 border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
+                  <div className="flex items-center justify-between md:flex-col md:items-end gap-3 border-t md:border-t-0 border-slate-100 dark:border-white/10 pt-3 md:pt-0">
                     <span className="font-extrabold text-lg">
                       {formatNaira(order.total_amount)}
                     </span>
@@ -397,25 +397,25 @@ export default function Admin() {
         {activeTab === 'add' && (
           <form
             onSubmit={handleAddProduct}
-            className="max-w-2xl bg-[#161924] border border-white/10 rounded-3xl p-7 space-y-4"
+            className="max-w-2xl bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-7 space-y-4 shadow-sm"
           >
             <h2 className="font-extrabold text-xl">Add Product to Store</h2>
 
             {statusMsg && (
-              <div className="p-3 rounded-xl bg-white/10 text-xs font-extrabold">
+              <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-extrabold">
                 {statusMsg}
               </div>
             )}
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                   Select Brand Store *
                 </label>
                 <select
                   value={brand}
                   onChange={(e) => handleBrandChange(e.target.value as BrandId)}
-                  className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2.5 text-sm font-bold text-white"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2.5 text-sm font-bold"
                 >
                   <option value="fitwears">🏋️ LF Fitwears</option>
                   <option value="cakes">🎂 Leemah Cakes n Wow</option>
@@ -424,7 +424,7 @@ export default function Admin() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                   Price in Naira (₦) *
                 </label>
                 <input
@@ -434,13 +434,13 @@ export default function Admin() {
                   value={price}
                   onChange={(e) => setPrice(e.target.value)}
                   placeholder="e.g. 25000"
-                  className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2.5 text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                 Product Name *
               </label>
               <input
@@ -449,12 +449,12 @@ export default function Admin() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Seamless Ribbed Gym Set"
-                className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white"
+                className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2.5 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                 Short Description
               </label>
               <textarea
@@ -462,25 +462,25 @@ export default function Admin() {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Brief product details..."
-                className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-sm text-white"
+                className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-sm"
               />
             </div>
 
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                   Option Type (Size, Flavor...)
                 </label>
                 <input
                   type="text"
                   value={optionLabel}
                   onChange={(e) => setOptionLabel(e.target.value)}
-                  className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-sm text-white"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-400 mb-1">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                   Choices (Comma-separated)
                 </label>
                 <input
@@ -488,20 +488,20 @@ export default function Admin() {
                   value={optionsText}
                   onChange={(e) => setOptionsText(e.target.value)}
                   placeholder="S, M, L, XL"
-                  className="w-full bg-[#0e1118] border border-white/15 rounded-xl px-3 py-2 text-sm text-white"
+                  className="w-full bg-slate-50 border border-slate-200 text-slate-900 dark:bg-[#0e1118] dark:border-white/15 dark:text-white rounded-xl px-3 py-2 text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-400 mb-1">
+              <label className="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">
                 Product Photo (Upload from Phone or PC)
               </label>
               <input
                 type="file"
                 accept="image/*"
                 onChange={(e) => setImageFile(e.target.files?.[0] || null)}
-                className="w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-pink-600 file:text-white hover:file:bg-pink-700"
+                className="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-pink-600 file:text-white hover:file:bg-pink-700"
               />
             </div>
 
@@ -519,7 +519,7 @@ export default function Admin() {
         {activeTab === 'manage' && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {products.length === 0 ? (
-              <div className="col-span-full bg-[#161924] border border-white/10 rounded-3xl p-10 text-center text-sm text-slate-400">
+              <div className="col-span-full bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-3xl p-10 text-center text-sm text-slate-500 dark:text-slate-400 shadow-sm">
                 No custom products uploaded in Supabase yet. Switch to the "Add
                 New Product" tab to upload items.
               </div>
@@ -527,7 +527,7 @@ export default function Admin() {
               products.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#161924] border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3"
+                  className="bg-white border border-slate-200 dark:bg-[#161924] dark:border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3 shadow-sm"
                 >
                   <div className="flex items-center gap-3">
                     {item.image_url ? (
@@ -537,18 +537,18 @@ export default function Admin() {
                         className="w-14 h-14 rounded-xl object-cover shrink-0"
                       />
                     ) : (
-                      <div className="w-14 h-14 rounded-xl bg-white/10 flex items-center justify-center text-2xl shrink-0">
+                      <div className="w-14 h-14 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-2xl shrink-0">
                         {BRANDS[item.brand]?.emoji || '🛍️'}
                       </div>
                     )}
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase text-pink-400">
+                      <span className="text-[10px] font-extrabold uppercase text-pink-600 dark:text-pink-400">
                         {BRANDS[item.brand]?.name || item.brand}
                       </span>
-                      <h4 className="font-extrabold text-sm text-white">
+                      <h4 className="font-extrabold text-sm">
                         {item.name}
                       </h4>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {formatNaira(item.price)}
                       </p>
                     </div>
@@ -556,7 +556,7 @@ export default function Admin() {
 
                   <button
                     onClick={() => handleDeleteProduct(item.id)}
-                    className="text-xs font-bold text-rose-400 hover:bg-rose-500/10 px-3 py-2 rounded-xl transition"
+                    className="text-xs font-bold text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 px-3 py-2 rounded-xl transition"
                   >
                     Delete
                   </button>

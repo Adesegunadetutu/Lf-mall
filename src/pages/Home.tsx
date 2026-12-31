@@ -12,6 +12,11 @@ import {
 import { BRANDS, formatNaira } from '../data/brandConfig';
 import { supabase } from '../lib/supabase';
 import { useCart } from '../context/CartContext';
+import heroCake from '../assets/hero-cake.jpg';
+import heroGift from '../assets/hero-gift.jpg';
+import heroCafe from '../assets/hero-cafe.jpg';
+import heroSurprise from '../assets/hero-surprise.jpg';
+
 import type { Product } from '../types/mall';
 
 export default function Home() {
@@ -19,7 +24,6 @@ export default function Home() {
   const { addToCart } = useCart();
   const carouselRef = useRef<HTMLDivElement | null>(null);
 
-  // Interleave starter items across all 3 brands for a balanced default carousel
   const defaultRecent: Product[] = [
     BRANDS.fitwears.fallbackProducts[0],
     BRANDS.cakes.fallbackProducts[0],
@@ -61,17 +65,17 @@ export default function Home() {
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section className="bg-gradient-to-br from-indigo-600 via-fuchsia-600 to-orange-500 text-white py-14 md:py-20 px-4">
+      <section className="bg-linear-to-br from-indigo-600 via-fuchsia-600 to-orange-500 text-white py-14 md:py-20 px-4">
         <div className="max-w-5xl mx-auto text-center space-y-6">
           {/* Pill Badge */}
           <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>Abeokuta & Lagos Multi-Brand Destination</span>
+            <span>Abeokuta &amp; Lagos Multi-Brand Destination</span>
           </div>
 
           {/* Headline with Wavy Yellow Underline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
-            Three Vibrant Worlds.
+            Three Vibrant Brands.
             <span className="block text-amber-300 relative w-fit mx-auto mt-1">
               One Colorful Mall.
               <svg
@@ -93,8 +97,8 @@ export default function Home() {
           {/* Subtitle */}
           <p className="max-w-2xl mx-auto text-sm sm:text-base text-white/90 font-medium leading-relaxed">
             Step into LF Fitwears for bold gym gear, indulge at Leemah Cakes n
-            Wow for celebration treats, and recharge at LF Cafe—then check out
-            together in one unified cart.
+            Wow for celebration treats &amp; gifts, and recharge at LF Cafe—then
+            check out together in one unified cart.
           </p>
 
           {/* CTA Buttons */}
@@ -111,73 +115,105 @@ export default function Home() {
               className="inline-flex items-center gap-2 bg-[#161925]/90 hover:bg-[#161925] border border-white/20 text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-lg transition"
             >
               <ShoppingBag className="w-4 h-4 text-pink-400" />
-              <span>View Cart & Checkout</span>
+              <span>View Cart &amp; Checkout</span>
             </Link>
           </div>
 
-          {/* Frosted Glass Showcase Frame with 3 Cute Storefront Cards */}
-          <div className="mt-10 max-w-2xl mx-auto bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-4 sm:p-5 shadow-2xl">
-            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-b from-sky-200 via-pink-100 to-amber-100 pt-10 pb-6 px-4 sm:px-8">
-              {/* Decorative Clouds & Sun */}
-              <div className="absolute top-3 left-5 flex items-center gap-2 opacity-90">
-                <div className="w-12 h-5 bg-white rounded-full shadow-sm" />
-                <div className="w-8 h-4 bg-white/90 rounded-full -mt-2" />
+          {/* Frosted Glass Lifestyle Moodboard Collage */}
+          <div className="mt-10 max-w-4xl mx-auto bg-white/15 backdrop-blur-md border border-white/30 rounded-3xl p-3 sm:p-4 shadow-2xl">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+              {/* Tile 1: Luxury Cakes */}
+              <div className="group relative h-44 sm:h-52 rounded-2xl overflow-hidden bg-pink-950/40 shadow-lg">
+                <img
+                  src={heroCake}
+                  alt="Celebration Cakes"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute bottom-3 left-3 text-left">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-pink-300">
+                    Bakery
+                  </span>
+                  <span className="font-extrabold text-xs sm:text-sm text-white">
+                    🎂 Custom Cakes
+                  </span>
+                </span>
               </div>
-              <div className="absolute top-3 right-6 w-8 h-8 rounded-full bg-amber-300 shadow-md shadow-amber-300/60" />
 
-              {/* Three Cute Side-by-Side Storefront Cards */}
-              <div className="relative z-10 grid grid-cols-3 gap-2.5 sm:gap-4 items-end">
-                {brandList.map((brand) => (
-                  <Link
-                    key={brand.id}
-                    to={`/store/${brand.id}`}
-                    className={`group rounded-2xl ${
-                      brand.heroCardBg
-                    } text-white shadow-xl hover:-translate-y-1.5 transition-all duration-300 overflow-hidden ${
-                      brand.featured ? 'pb-5 pt-2 scale-[1.03]' : 'pb-4'
-                    }`}
-                  >
-                    {/* Awning Stripe Header */}
-                    <div className="h-3 bg-white/25 border-b border-white/20 mb-3" />
+              {/* Tile 2: Sculpting Gym Wears */}
+              <div className="group relative h-44 sm:h-52 rounded-2xl overflow-hidden bg-indigo-950/40 shadow-lg">
+                <img
+                  src={heroGift}
+                  alt="Activewear & Gym Sets"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute bottom-3 left-3 text-left">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                    Activewear
+                  </span>
+                  <span className="font-extrabold text-xs sm:text-sm text-white">
+                    🏋️ Bold Gym Gear
+                  </span>
+                </span>
+              </div>
 
-                    {/* White Circle Code */}
-                    <div className="w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-full bg-white text-slate-900 font-extrabold text-[11px] sm:text-xs flex items-center justify-center shadow">
-                      {brand.circleCode}
-                    </div>
+              {/* Tile 3: Flower Bouquets & Teddy Bears */}
+              <div className="group relative h-44 sm:h-52 rounded-2xl overflow-hidden bg-rose-950/40 shadow-lg">
+                <img
+                  src={heroSurprise}
+                  alt="Flower Bouquets and Teddy Gifts"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute bottom-3 left-3 text-left">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                    Gifting
+                  </span>
+                  <span className="font-extrabold text-xs sm:text-sm text-white">
+                    💐 Bouquets &amp; Teddies
+                  </span>
+                </span>
+              </div>
 
-                    {/* Store Name & Pill */}
-                    <div className="mt-2.5 px-1.5">
-                      <div className="font-extrabold text-[10px] sm:text-xs tracking-wide">
-                        {brand.shortTitle}
-                      </div>
-                      <span className="inline-block mt-1.5 bg-white/20 group-hover:bg-white group-hover:text-slate-900 transition text-[9px] sm:text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                        {brand.name}
-                      </span>
-                    </div>
-                  </Link>
-                ))}
+              {/* Tile 4: Iced Coffee & Cafe Treats */}
+              <div className="group relative h-44 sm:h-52 rounded-2xl overflow-hidden bg-amber-950/40 shadow-lg">
+                <img
+                  src={heroCafe}
+                  alt="Specialty Coffee and Pastries"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-black/75 via-black/15 to-transparent" />
+                <span className="absolute bottom-3 left-3 text-left">
+                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    Lounge
+                  </span>
+                  <span className="font-extrabold text-xs sm:text-sm text-white">
+                    ☕ Iced Brews &amp; Bites
+                  </span>
+                </span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. DARK STOREFRONT CARDS SECTION */}
+      {/* 2. STOREFRONT CARDS SECTION (Light + Dark) */}
       <section
         id="storefronts"
-        className="bg-[#0e1118] text-white pt-16 pb-10 px-4 sm:px-6"
+        className="bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white pt-16 pb-10 px-4 sm:px-6 transition-colors duration-300"
       >
         <div className="max-w-6xl mx-auto">
           <div className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <span className="inline-flex items-center gap-1.5 bg-white/10 text-slate-300 text-[11px] font-bold px-3.5 py-1 rounded-full">
-              <Store className="w-3.5 h-3.5 text-pink-400" />
+            <span className="inline-flex items-center gap-1.5 bg-slate-200/80 text-slate-700 dark:bg-white/10 dark:text-slate-300 text-[11px] font-bold px-3.5 py-1 rounded-full">
+              <Store className="w-3.5 h-3.5 text-pink-500 dark:text-pink-400" />
               Choose Your Storefront
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold">
               Tap a Brand Card to Enter Its Shop
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Each card opens a dedicated shop page with full catalog & cart
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Each card opens a dedicated shop page with full catalog &amp; cart
               actions
             </p>
           </div>
@@ -187,12 +223,12 @@ export default function Home() {
               <Link
                 key={brand.id}
                 to={`/store/${brand.id}`}
-                className="group bg-[#161924] border border-white/10 hover:border-white/25 rounded-3xl overflow-hidden shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                className="group bg-white border border-slate-200/90 hover:border-slate-300 dark:bg-[#161924] dark:border-white/10 dark:hover:border-white/25 rounded-3xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
               >
                 <div>
                   {/* Colorful Card Top */}
                   <div
-                    className={`${brand.sectionCardHeader} p-5 h-36 flex flex-col justify-between relative overflow-hidden`}
+                    className={`${brand.sectionCardHeader} p-5 h-36 flex flex-col justify-between relative overflow-hidden text-white`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="w-10 h-10 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center text-xl">
@@ -210,13 +246,11 @@ export default function Home() {
 
                   {/* Card Details */}
                   <div className="p-6 space-y-2">
-                    <h3 className="text-xl font-extrabold text-white">
-                      {brand.name}
-                    </h3>
+                    <h3 className="text-xl font-extrabold">{brand.name}</h3>
                     <p className={`text-xs font-extrabold ${brand.pillText}`}>
                       {brand.tagline}
                     </p>
-                    <p className="text-xs text-slate-400 leading-relaxed pt-1">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed pt-1">
                       {brand.description}
                     </p>
                   </div>
@@ -224,7 +258,7 @@ export default function Home() {
 
                 {/* Enter Shop CTA */}
                 <div className="px-6 pb-6 pt-2 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-400">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     Open Storefront
                   </span>
                   <span
@@ -240,19 +274,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. RECENTLY ADDED ACROSS THE MALL CAROUSEL */}
-      <section className="bg-[#0e1118] text-white py-14 px-4 sm:px-6 border-t border-white/5">
+      {/* 3. RECENTLY ADDED ACROSS THE MALL CAROUSEL (Light + Dark) */}
+      <section className="bg-slate-50 text-slate-900 dark:bg-[#0e1118] dark:text-white py-14 px-4 sm:px-6 border-t border-slate-200/80 dark:border-white/5 transition-colors duration-300">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 bg-pink-500/15 text-pink-400 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1.5 bg-pink-100 text-pink-700 dark:bg-pink-500/15 dark:text-pink-400 text-[11px] font-extrabold px-3.5 py-1 rounded-full uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 Fresh Arrivals
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold">
                 Recently Added Across the Mall
               </h2>
-              <p className="text-xs sm:text-sm text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
                 New drops from LF Fitwears, Leemah Cakes n Wow, and LF Cafe
               </p>
             </div>
@@ -263,7 +297,7 @@ export default function Home() {
                 type="button"
                 onClick={() => scrollCarousel('left')}
                 aria-label="Scroll left"
-                className="w-10 h-10 rounded-full bg-[#161924] hover:bg-white/15 border border-white/15 flex items-center justify-center text-white transition"
+                className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 dark:bg-[#161924] dark:hover:bg-white/15 dark:border-white/15 dark:text-white flex items-center justify-center shadow-sm transition"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -271,7 +305,7 @@ export default function Home() {
                 type="button"
                 onClick={() => scrollCarousel('right')}
                 aria-label="Scroll right"
-                className="w-10 h-10 rounded-full bg-[#161924] hover:bg-white/15 border border-white/15 flex items-center justify-center text-white transition"
+                className="w-10 h-10 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 dark:bg-[#161924] dark:hover:bg-white/15 dark:border-white/15 dark:text-white flex items-center justify-center shadow-sm transition"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -281,7 +315,7 @@ export default function Home() {
           {/* Horizontal Scrollable Cards */}
           <div
             ref={carouselRef}
-            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth [scrollbar:none] [&::-webkit-scrollbar]:hidden"
           >
             {recentProducts.map((product) => {
               const brand = BRANDS[product.brand] || BRANDS.fitwears;
@@ -290,12 +324,12 @@ export default function Home() {
               return (
                 <div
                   key={product.id}
-                  className="snap-start shrink-0 w-64 sm:w-72 bg-[#161924] border border-white/10 hover:border-white/25 rounded-3xl overflow-hidden shadow-lg flex flex-col justify-between transition"
+                  className="snap-start shrink-0 w-64 sm:w-72 bg-white border border-slate-200/90 hover:border-slate-300 dark:bg-[#161924] dark:border-white/10 dark:hover:border-white/25 rounded-3xl overflow-hidden shadow-md flex flex-col justify-between transition"
                 >
                   <div>
                     <Link
                       to={`/store/${brand.id}`}
-                      className="block relative h-44 bg-[#1e2230] overflow-hidden group"
+                      className="block relative h-44 bg-slate-100 dark:bg-[#1e2230] overflow-hidden group"
                     >
                       {product.image_url ? (
                         <img
@@ -312,7 +346,7 @@ export default function Home() {
                         </div>
                       )}
                       <span
-                        className={`absolute top-3 left-3 ${brand.pillBg} backdrop-blur-md bg-[#12151f]/85 ${brand.pillText} text-[10px] font-extrabold px-3 py-1 rounded-full border border-white/10`}
+                        className={`absolute top-3 left-3 backdrop-blur-md bg-white/90 text-slate-900 dark:bg-[#12151f]/85 ${brand.pillText} text-[10px] font-extrabold px-3 py-1 rounded-full border border-slate-200/60 dark:border-white/10 shadow-sm`}
                       >
                         {brand.emoji} {brand.name}
                       </span>
@@ -321,11 +355,11 @@ export default function Home() {
                     <div className="p-4">
                       <Link
                         to={`/store/${brand.id}`}
-                        className="font-extrabold text-sm text-white hover:text-pink-400 transition line-clamp-1"
+                        className="font-extrabold text-sm hover:text-pink-600 dark:hover:text-pink-400 transition line-clamp-1"
                       >
                         {product.name}
                       </Link>
-                      <p className="text-xs text-slate-400 mt-1 line-clamp-2">
+                      <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 line-clamp-2">
                         {product.description}
                       </p>
                     </div>
@@ -333,10 +367,10 @@ export default function Home() {
 
                   <div className="px-4 pb-4 pt-1 flex items-center justify-between gap-2">
                     <div>
-                      <span className="block text-[10px] text-slate-400 font-semibold">
+                      <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-semibold">
                         {product.option_label}: {defaultOpt}
                       </span>
-                      <span className="font-extrabold text-base text-white">
+                      <span className="font-extrabold text-base">
                         {formatNaira(product.price)}
                       </span>
                     </div>
