@@ -67,11 +67,6 @@ export default function Home() {
       {/* 1. HERO SECTION */}
       <section className="bg-linear-to-br from-indigo-600 via-fuchsia-600 to-orange-500 text-white py-14 md:py-20 px-4">
         <div className="max-w-5xl mx-auto text-center space-y-6">
-          {/* Pill Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-[11px] font-extrabold tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-            <span>Abeokuta &amp; Lagos Multi-Brand Destination</span>
-          </div>
 
           {/* Headline with Wavy Yellow Underline */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
